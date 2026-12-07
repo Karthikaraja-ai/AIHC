@@ -72,8 +72,7 @@ aihc-patient-casetaking/
 ├── package_project.py                # Fast export script creating clean 0.6 MB zip (omits node_modules)
 ├── .gitignore                        # Standard git ignores (node_modules, dist, __pycache__, venv)
 ├── README.md                         # Project overview and quickstart guide
-├── SHARE_GUIDE.md                    # Sharing instructions for teammates, clients, and evaluators
-├── COMPLETE_PROJECT_DOCUMENTATION.md # Complete architectural and technical reference
+├── docs/ARCHITECTURE.md              # Complete architectural and technical reference
 ├── package.json                      # Root workspace orchestrator ("npm start" -> python start.py)
 │
 ├── backend/                          # FastAPI Python Backend

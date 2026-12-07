@@ -1,0 +1,40 @@
+<svg width="1200" height="280" viewBox="0 0 1200 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AIHC Digital Hospital — AI Healthcare Case-Taking System">
+  <!-- Background: Deep Teal -->
+  <rect width="1200" height="280" rx="8" fill="#172B2A" />
+
+  <!-- Editorial Hairline Border -->
+  <rect x="20" y="20" width="1160" height="240" rx="4" stroke="#6D9990" stroke-opacity="0.22" stroke-width="1" />
+
+  <!-- Asymmetric Left Accent Rule -->
+  <line x1="72" y1="54" x2="72" y2="226" stroke="#6D9990" stroke-width="2" stroke-opacity="0.8" />
+
+  <!-- Subtle Clinical Pulse & Crosshair Motif (Right Side) -->
+  <g stroke="#6D9990" stroke-opacity="0.25" stroke-width="1.2">
+    <circle cx="1010" cy="140" r="68" stroke-opacity="0.14" />
+    <circle cx="1010" cy="140" r="42" stroke-opacity="0.22" stroke-dasharray="4 5" />
+    <line x1="920" y1="140" x2="962" y2="140" />
+    <polyline points="962,140 980,140 992,108 1008,172 1022,126 1034,140 1098,140" stroke="#F7F5F0" stroke-opacity="0.7" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <circle cx="1010" cy="140" r="3" fill="#6D9990" />
+
+  <!-- Eyebrow -->
+  <text x="100" y="84" fill="#6D9990" font-family="'DM Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" letter-spacing="2.2">
+    HEALTHCARE AI  ·  SIH26047  ·  FASTAPI + REACT 18
+  </text>
+
+  <!-- Title -->
+  <text x="100" y="144" fill="#F7F5F0" font-family="'Playfair Display', Georgia, 'Times New Roman', serif" font-size="48" font-weight="600" letter-spacing="-0.4">
+    AIHC Digital Hospital
+  </text>
+
+  <!-- Subtitle -->
+  <text x="100" y="184" fill="#F7F5F0" fill-opacity="0.86" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400">
+    Bilingual AI pre-consultation, lab report OCR summarizer, and emergency triage support.
+  </text>
+
+  <!-- Footer Metadata -->
+  <line x1="100" y1="208" x2="780" y2="208" stroke="#6D9990" stroke-opacity="0.25" stroke-width="1" />
+  <text x="100" y="232" fill="#6D9990" font-family="'DM Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" letter-spacing="0.5">
+    aihc-eight.vercel.app  ·  English · Tamil · Hindi  ·  DPDP Act (2023)
+  </text>
+</svg>

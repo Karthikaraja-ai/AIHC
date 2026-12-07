@@ -1,114 +1,221 @@
-# AIHC Digital Hospital - Patient Case Taking & Clinical Support System
+<div align="center">
 
-A production-quality, accessible, bilingual/multilingual digital hospital Patient Case Taking System compliant with the **DPDP Act (2023)** and integrated conceptually with the **ABDM / ABHA ecosystem**.
+  <img src="./assets/banner.svg" width="100%" alt="AIHC Digital Hospital — AI Healthcare Case-Taking System" />
+
+  <p>
+    <a href="https://aihc-eight.vercel.app"><strong>Live Demo</strong></a> ·
+    <a href="#architecture">Architecture</a> ·
+    <a href="#api-documentation">API Reference</a> ·
+    <a href="#local-setup">Setup</a>
+  </p>
+
+  <p>
+    <img src="https://img.shields.io/badge/React_18-172B2A?style=flat-square&logo=react&logoColor=F7F5F0" alt="React 18" />
+    <img src="https://img.shields.io/badge/TypeScript-172B2A?style=flat-square&logo=typescript&logoColor=F7F5F0" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-172B2A?style=flat-square&logo=tailwindcss&logoColor=F7F5F0" alt="Tailwind CSS" />
+    <img src="https://img.shields.io/badge/FastAPI-6D9990?style=flat-square&logo=fastapi&logoColor=172B2A" alt="FastAPI" />
+    <img src="https://img.shields.io/badge/Python_3.12-6D9990?style=flat-square&logo=python&logoColor=172B2A" alt="Python 3.12" />
+    <img src="https://img.shields.io/badge/PostgreSQL_%7C_SQLite-172B2A?style=flat-square&logo=postgresql&logoColor=F7F5F0" alt="PostgreSQL and SQLite" />
+  </p>
+
+</div>
 
 ---
 
-## Target Technology Stack
+## Overview
 
-* **UI**: React 18 + TypeScript
-* **Styling**: Tailwind CSS
-* **Backend**: FastAPI (Python 3.12)
-* **Database**: PostgreSQL (with automatic asynchronous SQLite fallback for seamless local/offline execution)
-* **AI/ML & Emergency Detection**: Python (`backend/app/ai/`)
-* **OCR Pipeline**: Python (`backend/app/ocr/` with PyPDF & Pillow)
-* **AI Report Summarizer**: Python (`backend/app/ai/report_summarizer/`)
-* **AI Pre-Consultation**: Python (`backend/app/ai/pre_consultation/`)
-* **Authentication**: FastAPI + PostgreSQL / Database (JWT Bearer tokens + PBKDF2-HMAC-SHA256 password hashing)
-* **API Communication**: High-performance REST APIs (`http://localhost:8000/api/v1`) with OpenAPI / Swagger UI (`/docs`)
+**AIHC Digital Hospital** is a full-stack, multilingual healthcare pre-consultation and clinical support system built for the Ministry of Ayush problem statement (**SIH26047**). It combines an adaptive AI case-taking engine, deterministic red-flag emergency detection, lab report OCR summarization, and role-based OPD workflows into a single accessible web application.
+
+### Problem Statement
+
+Outpatient departments frequently face three interconnected bottlenecks:
+1. **Repetitive manual intake** consumes consultation time that clinicians need for diagnosis and care.
+2. **Language and literacy barriers** make it difficult for patients to describe symptom progression and timelines accurately in English.
+3. **Delayed red-flag triage** risks leaving critical presentations waiting in standard OPD queues, while traditional AYUSH frameworks (Ayurveda, Siddha, Unani, Yoga & Naturopathy) are rarely supported alongside modern allopathic workflows.
 
 ---
 
-## Architecture & Project Structure
+## Preview
 
+<div align="center">
+  <img src="./assets/preview.png" width="85%" alt="AIHC Digital Hospital Sign-In Portal and Smart Kiosk" />
+</div>
+
+**Live Deployment:** [https://aihc-eight.vercel.app](https://aihc-eight.vercel.app)
+
+---
+
+## Key Features
+
+* **Four Strict Role Portals (Zero Admin):** Dedicated dashboards and JWT-protected boundaries for **Patient**, **Doctor**, **Nurse**, and **Lab Technician**.
+* **AYUSH & Allopathy Integration:** Supports Ayurveda, Siddha, Unani, Yoga & Naturopathy, and Allopathy case-taking workflows.
+* **Adaptive AI Pre-Consultation:** Dynamic 4-step branching engine backed by a structured clinical dataset (`backend/app/data/AYUSH_Adaptive_PreConsultation_1875.csv`) with consultation cycle reset support.
+* **Interactive Body Map:** Anatomical front/back region selection paired with visual 1–10 pain intensity scoring.
+* **Lab Report OCR & Summarizer:** Extracts parameters from uploaded PDFs/images (`PyPDF` + `Pillow`), validates medical keywords, prevents duplicate uploads, compares values against biological reference ranges (CBC, Diabetic, LFT, RFT, Lipid, Thyroid), and generates summaries in **English**, **Tamil**, and **Hindi**.
+* **Emergency 108 Red-Flag Detection:** Real-time symptom screening and nurse/doctor acknowledgment workflow for cardiac, respiratory, neurological, and hemorrhagic emergencies.
+* **Medicine Reminders & Adherence:** Patient medication schedules with adherence tracking.
+* **DPDP Act (2023) Audit Logging:** Immutable audit log service and consent-aware data boundaries aligned conceptually with ABDM / ABHA workflows.
+
+---
+
+## Architecture
+
+For a deeper technical breakdown of the clinical engines, database schema, and compliance design, see [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md).
+
+```mermaid
+flowchart TD
+    Client["React 18 + TypeScript + Tailwind CSS\n(EN / TA / HI · Voice Input · Body Map)"]
+    API["FastAPI Backend (/api/v1)\nJWT Auth · Pydantic v2 · Async SQLAlchemy"]
+    AI["AI & Clinical Engines\nPre-Consultation · Emergency Detector · Report Summarizer"]
+    OCR["OCR Pipeline\nPyPDF · Pillow · Reference Ranges"]
+    DB["PostgreSQL (Primary)\nSQLite aihc.db (Automatic Fallback)"]
+
+    Client -->|REST JSON + Bearer JWT| API
+    API --> AI
+    API --> OCR
+    API --> DB
 ```
-aihc-patient-casetaking/
+
+---
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| **Frontend** | React 18, TypeScript, Vite, Tailwind CSS, Lucide Icons, Web Speech API |
+| **Backend** | FastAPI, Uvicorn, Pydantic v2, Async SQLAlchemy |
+| **Security & Auth** | PyJWT (Bearer tokens), Passlib / PBKDF2-HMAC-SHA256 |
+| **AI & Document Processing** | Python, Scikit-learn, Pandas, NumPy, PyPDF, Pillow |
+| **Database** | PostgreSQL (`asyncpg`) with automatic SQLite (`aiosqlite`) fallback |
+
+---
+
+## Project Structure
+
+```text
+AIHC/
+├── assets/                          # README banner and preview screenshot
+├── docs/
+│   └── ARCHITECTURE.md              # Detailed architecture and clinical reference
 ├── backend/
 │   ├── app/
-│   │   ├── ai/
-│   │   │   ├── emergency_detector/   # Python emergency and red-flag symptom detection
-│   │   │   ├── pre_consultation/     # Adaptive AI consultation question engine & condition trees
-│   │   │   └── report_summarizer/    # Multi-panel lab report summarizer (EN, TA, HI)
-│   │   ├── api/
-│   │   │   ├── deps.py               # Dependency injection & JWT token verification
-│   │   │   └── v1/                   # REST API routers (auth, patients, appointments, doctors, etc.)
-│   │   ├── core/
-│   │   │   └── security.py           # PBKDF2-HMAC-SHA256 hashing & JWT generation
-│   │   ├── database/
-│   │   │   ├── base.py               # DeclarativeBase SQLAlchemy
-│   │   │   ├── session.py            # PostgreSQL async engine + SQLite transparent fallback
-│   │   │   └── seed.py               # Demo accounts & clinical dataset seeder
-│   │   ├── models/                   # SQLAlchemy ORM database models
-│   │   ├── ocr/
-│   │   │   ├── pipeline.py           # PDF/image OCR parameter extraction & keyword validation
-│   │   │   └── reference_ranges.py   # Standard biological reference intervals
-│   │   ├── schemas/                  # Pydantic data validation schemas
-│   │   ├── config.py                 # Pydantic-settings environment configuration
-│   │   └── main.py                   # FastAPI application instance, lifespan, CORS, and routing
-│   ├── .env                          # Local environment variables
-│   ├── .env.example                  # Environment template
-│   ├── requirements.txt              # Python dependencies
-│   └── run.py                        # Backend runner script (port 8000)
-├── frontend/                         # React 18 + TypeScript + Tailwind CSS Frontend
-│   ├── src/
-│   │   ├── components/               # Dashboards, Body Map, Modals, Audio/Voice
-│   │   ├── context/                  # AuthContext, LanguageContext, AccessibilityContext
-│   │   ├── services/
-│   │   │   ├── apiService.ts         # Central REST client targeting FastAPI endpoints
-│   │   │   ├── storageService.ts     # Resilient local cache layer
-│   │   │   ├── dpdpService.ts        # DPDP immutable audit log
-│   │   │   └── aiEngine.ts           # Pre-consultation client engine
-│   │   └── types/                    # Core TypeScript interfaces
-│   ├── index.html
-│   ├── package.json
-│   ├── tailwind.config.js
-│   ├── tsconfig.json
-│   └── vite.config.ts
-├── package.json                      # Monorepo root script runner
+│   │   ├── ai/                      # emergency_detector, pre_consultation, report_summarizer
+│   │   ├── api/v1/                  # FastAPI routers (auth, preconsultation, ocr, emergency, etc.)
+│   │   ├── core/                    # JWT & password hashing security utilities
+│   │   ├── data/                    # AYUSH pre-consultation dataset
+│   │   ├── database/                # Async engine, session management, demo seeder
+│   │   ├── models/                  # SQLAlchemy ORM models
+│   │   ├── ocr/                     # PDF/image parameter extraction & reference intervals
+│   │   ├── schemas/                 # Pydantic request/response schemas
+│   │   ├── config.py                # Environment settings
+│   │   └── main.py                  # FastAPI app, lifespan, CORS, router mounting
+│   ├── .env.example                 # Environment variable template
+│   ├── requirements.txt             # Python dependencies
+│   └── run.py                       # Backend entry point (port 8000)
+├── frontend/                        # React 18 + TypeScript + Vite client
+├── package.json                     # Root scripts for unified startup and builds
+├── start.py                         # Concurrent backend + frontend launcher
 └── README.md
 ```
 
 ---
 
-## Quick Start Guide
+## Local Setup
 
-### 1. Start the FastAPI Python Backend
+### Prerequisites
+* **Python 3.12+**
+* **Node.js 18+ (LTS)** and **npm**
+* *(Optional)* **PostgreSQL** — if not running locally, the backend automatically falls back to local SQLite (`aihc.db`).
 
-Make sure dependencies are installed:
+### 1. Clone and Configure Environment
+
+```bash
+git clone https://github.com/Karthikaraja-ai/AIHC.git
+cd AIHC
+```
+
+Copy the environment template and set a secure `SECRET_KEY`:
+
+```bash
+cp backend/.env.example backend/.env
+```
+
+### 2. Install Dependencies
+
 ```bash
 pip install -r backend/requirements.txt
+npm --prefix frontend install
 ```
 
-Run the backend server:
+### 3. Run the Application
+
+**Option A — Unified Launcher (recommended):**
 ```bash
+python start.py
+```
+
+**Option B — Separate Terminals:**
+```bash
+# Terminal 1: FastAPI backend (http://localhost:8000)
 python backend/run.py
-```
-* **API Root**: `http://localhost:8000/`
-* **Interactive OpenAPI Documentation (Swagger UI)**: `http://localhost:8000/docs`
-* **Alternative Documentation (ReDoc)**: `http://localhost:8000/redoc`
 
-> **Note on Database**: By default, the backend connects to PostgreSQL (`DATABASE_URL=postgresql+asyncpg://postgres:postgres@localhost:5432/aihc_db`). If PostgreSQL is not currently running locally, it gracefully and transparently defaults to local SQLite (`aihc.db`) with zero downtime.
-
----
-
-### 2. Start the React Frontend
-
-In a separate terminal:
-```bash
+# Terminal 2: Vite frontend (http://localhost:3000)
 npm run dev
 ```
-Open your browser at `http://localhost:3000` (or the port displayed in terminal).
 
-### 3. Production Frontend Build
+* **Swagger UI:** `http://localhost:8000/docs`
+* **ReDoc:** `http://localhost:8000/redoc`
+
+### 4. Production Build
+
 ```bash
 npm run build
 ```
 
 ---
 
-## Four Strict User Roles & Demo Accounts
+## Environment Configuration
 
-All demo accounts share the password: `Demo@123`
+Configured via `backend/.env` (see [`backend/.env.example`](./backend/.env.example)):
+
+| Variable | Description | Example / Default |
+|---|---|---|
+| `PROJECT_NAME` | Application title | `AI Healthcare Case-Taking System` |
+| `API_V1_STR` | API version prefix | `/api/v1` |
+| `SECRET_KEY` | JWT signing secret | `replace-with-a-secure-random-secret-key` |
+| `ACCESS_TOKEN_EXPIRE_MINUTES` | Token lifetime in minutes | `1440` |
+| `DATABASE_URL` | Primary async PostgreSQL URL | `postgresql+asyncpg://postgres:your_password@localhost:5432/aihc_db` |
+| `SQLITE_FALLBACK_URL` | Fallback async SQLite URL | `sqlite+aiosqlite:///./aihc.db` |
+| `CORS_ORIGINS` | Allowed frontend origins | `http://localhost:3000,http://localhost:5173` |
+| `UPLOAD_DIR` | Directory for uploaded reports | `./uploads` |
+
+---
+
+## API Documentation
+
+All endpoints are mounted under `/api/v1` and documented interactively at `/docs`:
+
+| Module | Prefix | Endpoints |
+|---|---|---|
+| **Auth** | `/auth` | `POST /login`, `POST /register`, `GET /me` |
+| **Pre-Consultation** | `/preconsultation` | `POST /start`, `POST /answer`, `GET /{session_id}`, `POST /{session_id}/complete`, `GET /dataset/stats` |
+| **AI Assistant** | `/ai` | `POST /next-question`, `POST /submit-answer`, `POST /generate-summary`, `GET /summaries/{patient_id}` |
+| **OCR & Reports** | `/ocr` | `GET /reports`, `GET /reports/{report_id}`, `POST /process`, `PUT /reports/{report_id}/verify`, `DELETE /reports/{report_id}` |
+| **Emergency** | `/emergency` | `GET /alerts`, `POST /trigger`, `PUT /alerts/{alert_id}/acknowledge` |
+| **Patients** | `/patients` | `GET /`, `GET /{patient_id}`, `PUT /{patient_id}` |
+| **Appointments** | `/appointments` | `GET /`, `POST /`, `PUT /{appointment_id}`, `POST /{appointment_id}/reset-cycle` |
+| **Doctors** | `/doctors` | `GET /`, `GET /{doctor_id}`, `GET /{doctor_id}/queue` |
+| **Nurses** | `/nurses` | `GET /vitals/{patient_id}`, `POST /vitals`, `GET /assignments/{nurse_id}`, `POST /assignments` |
+| **Lab** | `/lab` | `GET /samples`, `POST /samples`, `PUT /samples/{sample_id}` |
+| **Prescriptions** | `/prescriptions` | `GET /`, `POST /` |
+| **Reminders** | `/reminders` | `GET /`, `POST /`, `PUT /{reminder_id}/status`, `POST /{reminder_id}/adherence`, `DELETE /{reminder_id}` |
+| **Audit (DPDP)** | `/audit` | `GET /logs`, `POST /logs` |
+
+---
+
+## Demo Accounts
+
+All seeded demo accounts share the password `Demo@123`:
 
 | Role | Unique ID | Name | Department / Specialization |
 | :--- | :--- | :--- | :--- |
@@ -121,20 +228,3 @@ All demo accounts share the password: `Demo@123`
 | **NURSE** | `NUR-0002` | Nurse Anitha M | AYUSH & Inpatient Ward |
 | **LAB TECH** | `LAB-0001` | Suresh K (Lab Tech) | Clinical Biochemistry & Hematology |
 | **LAB TECH** | `LAB-0002` | Lakshmi Narayan (Lab Tech) | Pathology & Microbiology |
-
----
-
-## Core Features & Workflow Guarantees
-
-1. **4 Strict User Roles (Zero Admin)**: Preserves Patient, Doctor, Nurse, and Lab Technician boundaries.
-2. **AYUSH & Allopathy Integration**: Support for Ayurveda, Siddha, Unani, Yoga & Naturopathy, and Allopathy.
-3. **Adaptive AI Pre-Consultation**: Dynamic condition routing (Back Pain, Headache, Abdominal Pain, Cough, Skin, Joints, Fever).
-4. **4-Step Consultation Reset**: Allows resetting consultation flow back to starting step for new consultation cycles.
-5. **Interactive Body Map**: Anatomical front/back selection with Wong-Baker visual 1-10 pain faces.
-6. **Report Upload & OCR Summarizer**:
-   - Duplicate report prevention.
-   - Non-medical document keyword rejection.
-   - Biological reference interval comparisons (CBC, Diabetic, LFT, RFT, Lipid, Thyroid).
-   - Multilingual AI summaries in English, Tamil (தமிழ்), and Hindi (हिन्दी).
-7. **Medicine Reminders & Adherence**: Daily schedules with visual tick confirmation upon setting reminders.
-8. **Emergency 108 System**: Real-time alerts for critical red-flag cardiac, respiratory, neurological, and hemorrhagic distress.
